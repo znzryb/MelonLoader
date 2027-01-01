@@ -9,7 +9,7 @@ using UnityEngine.SceneManagement;
 namespace MelonLoader.Support;
 
 // A narrow alternative to the injected SM_Component and IEnumerator wrapper.
-// ReplayTool needs scene notifications and managed coroutine scheduling only.
+// Optional game UI integration is restricted to the same replay-only setup.
 internal sealed class MacReplaySupport : ISupportModule_To
 {
     internal static bool CanUse(Exception error)
@@ -31,6 +31,9 @@ internal sealed class MacReplaySupport : ISupportModule_To
     private readonly List<int> _pending = new();
     private readonly List<(int Handle, int Index, string Name)> _added = new();
     private int _lastFrame = -1;
+#if MECHABELLUM_REPLAY
+    private readonly ReplayToolButtons _buttons = new();
+#endif
 
     internal MacReplaySupport(ISupportModule_From events)
     {
@@ -65,6 +68,9 @@ internal sealed class MacReplaySupport : ISupportModule_To
             if (_lastFrame >= 0)
             {
                 _loop.Dispose();
+#if MECHABELLUM_REPLAY
+                _buttons.Reset();
+#endif
                 _events.Quit();
                 _events.DefiniteQuit();
             }
@@ -89,6 +95,9 @@ internal sealed class MacReplaySupport : ISupportModule_To
         PollScenes();
         _events.Update();
         _routines.Advance(Time.time);
+#if MECHABELLUM_REPLAY
+        _buttons.Tick();
+#endif
         _events.LateUpdate();
     }
 
