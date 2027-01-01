@@ -77,7 +77,16 @@ namespace MelonLoader.Support
             if (!LoaderConfig.Current.UnityEngine.DisableConsoleLogCleaner)
                 ConsoleCleaner();
 
-            MonoEnumeratorWrapper.Register();
+            try
+            {
+                MonoEnumeratorWrapper.Register();
+            }
+            catch (Exception ex) when (MacReplaySupport.CanUse(ex))
+            {
+                // No Unity type was registered. Avoid the SM_Component path,
+                // which would need the very same unsupported registration.
+                return new MacReplaySupport(interface_from);
+            }
 
             GetSceneManagerMethods(out MethodInfo sceneLoaded,
                 out MethodInfo sceneUnloaded);
