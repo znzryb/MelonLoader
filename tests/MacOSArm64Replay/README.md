@@ -30,3 +30,29 @@ Use a matching version of the support assembly and keep the original for rollbac
 Check the local loader log for the module loading, the main-loop start and a
 scene dispatch. Verify that the replay controls are available in a local recording
 and that takeover works on a selected round. Offline checks cannot establish this.
+
+## Optional button adapter
+
+The regular build does not reference the game. To build the adapter locally
+from the source version that matches your installed loader, set
+`MechabellumBindings` to the absolute path of the generated Il2CppAssemblies
+directory for the current game version. Use a native ARM64 SDK on macOS.
+
+```sh
+dotnet build Dependencies/SupportModules/Il2Cpp/Il2Cpp.csproj -c Release   -p:SolutionDir="$PWD/" -p:Platform=arm64 -p:ForceRID=osx-arm64   -p:RuntimeIdentifiers=osx-arm64 -p:MechabellumBindings="$bindings"
+```
+
+Keep the generated assemblies local. The game references have copy-local
+disabled. Only the matching support module belongs in the loader installation.
+
+The adapter runs only during a managed replay deployment. It checks for an
+active tool button without a click action and binds the game's window method
+using a game-side delegate. It leaves existing actions alone. If both window
+actions are absent, the adapter asks the game to register its window controls.
+It releases its own bindings when deployment ends.
+
+The tests use stand-in controls and check for accidental duplicate clicks,
+unwanted activation in other modes, and cleanup. In a local replay, check
+`Latest.log` for the managed deployment, whether the tool button's handler
+was retained or restored, and `testing ground window visible` after a click.
+Verify the actual editor controls in the game separately.

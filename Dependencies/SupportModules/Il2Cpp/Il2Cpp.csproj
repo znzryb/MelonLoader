@@ -6,19 +6,31 @@
         <OutputPath>$(MLOutDir)/MelonLoader/Dependencies/SupportModules</OutputPath>
         <DebugType>embedded</DebugType>
         <DefineConstants>SM_Il2Cpp</DefineConstants>
+        <SupportRefs>Libs</SupportRefs>
         <CopyLocalLockFileAssemblies>true</CopyLocalLockFileAssemblies>
     </PropertyGroup>
+    <!-- Opt in only with locally generated references. Never package game assemblies. -->
+    <PropertyGroup Condition="'$(MechabellumBindings)' != '' And '$(RuntimeIdentifier)' == 'osx-arm64'">
+        <DefineConstants>$(DefineConstants);MECHABELLUM_REPLAY</DefineConstants>
+        <SupportRefs>$(MechabellumBindings)</SupportRefs>
+    </PropertyGroup>
+    <ItemGroup Condition="'$(MechabellumBindings)' != '' And '$(RuntimeIdentifier)' == 'osx-arm64'">
+        <Reference Include="Il2CppGRClient" HintPath="$(MechabellumBindings)/Il2CppGRClient.dll" Private="false" />
+        <Reference Include="Il2CppGRUtility" HintPath="$(MechabellumBindings)/Il2CppGRUtility.dll" Private="false" />
+        <Reference Include="Il2CppGRFight" HintPath="$(MechabellumBindings)/Il2CppGRFight.dll" Private="false" />
+        <Reference Include="Il2CppGRCore" HintPath="$(MechabellumBindings)/Il2CppGRCore.dll" Private="false" />
+    </ItemGroup>
     <ItemGroup>
         <Reference Include="Il2Cppmscorlib">
-            <HintPath>Libs\Il2Cppmscorlib.dll</HintPath>
+            <HintPath>$(SupportRefs)/Il2Cppmscorlib.dll</HintPath>
             <Private>false</Private>
         </Reference>
         <Reference Include="Il2CppSystem">
-            <HintPath>Libs\Il2CppSystem.dll</HintPath>
+            <HintPath>$(SupportRefs)/Il2CppSystem.dll</HintPath>
             <Private>false</Private>
         </Reference>
         <Reference Include="UnityEngine.CoreModule">
-            <HintPath>Libs\UnityEngine.CoreModule.dll</HintPath>
+            <HintPath>$(SupportRefs)/UnityEngine.CoreModule.dll</HintPath>
             <Private>false</Private>
         </Reference>
     </ItemGroup>

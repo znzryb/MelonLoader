@@ -3,12 +3,14 @@
     <TargetFramework>net6.0</TargetFramework>
     <OutputType>Exe</OutputType>
     <CheckEolTargetFramework>false</CheckEolTargetFramework>
+    <DefineConstants>$(DefineConstants);MECHABELLUM_REPLAY</DefineConstants>
     <AssemblyName>ReplayTool</AssemblyName>
     <SourceDir>../../Dependencies/SupportModules/Il2Cpp</SourceDir>
   </PropertyGroup>
   <ItemGroup>
     <Compile Include="$(SourceDir)/MacMainLoop.cs" Link="MacMainLoop.cs" />
     <Compile Include="$(SourceDir)/MacReplaySupport.cs" Link="MacReplaySupport.cs" />
+    <Compile Include="$(SourceDir)/ReplayToolButtons.cs" Link="ReplayToolButtons.cs" />
     <Compile Include="$(SourceDir)/ReplayCoroutines.cs" Link="ReplayCoroutines.cs" />
     <Compile Include="../../MelonLoader/SupportModule/ISupportModule_To.cs" Link="ISupportModule_To.cs" />
   </ItemGroup>

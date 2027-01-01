@@ -109,6 +109,7 @@ internal static class Program
         Pump();
         Check(events.Log.TakeLast(2).SequenceEqual(new[] { "quit", "end" }) &&
               events.Log.Count(x => x == "end") == 1, "single shutdown");
+        ButtonChecks.Run(Check);
         Check(MelonLogger.Errors.Count == 0, "no replay adapter errors");
     }
 }

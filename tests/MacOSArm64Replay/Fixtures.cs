@@ -55,7 +55,7 @@ namespace MelonLoader
 namespace UnityEngine
 {
     internal static class Debug { internal static void Log(string msg) => Console.WriteLine(msg); }
-    internal static class Time { internal static int frameCount; internal static float time; }
+    internal static class Time { internal static float unscaledTime; internal static int frameCount; internal static float time; }
     internal static class Application { internal static bool isPlaying; }
     internal class WaitForSeconds { internal float m_Seconds; }
 }
