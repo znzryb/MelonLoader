@@ -1,5 +1,6 @@
 using System.Reflection;
 using System.Runtime.InteropServices;
+using MelonLoader.Fixes.Il2CppInterop;
 using MelonLoader.Fixes.MonoMod;
 using Microsoft.CodeAnalysis.CSharp;
 using Microsoft.CodeAnalysis.CSharp.Syntax;
@@ -63,6 +64,23 @@ var harmonyAssignment = assignments.Single(assignment => assignment.Left.ToStrin
 Check(nativeAssignments[0].SpanStart < harmonyAssignment.SpanStart,
     "net6 macOS ARM64 selects wrapper before Harmony initialization");
 Console.WriteLine("ALL CORE PLATFORM SELECTION CHECKS PASSED");
+
+// Synthetic export locations. No native code or game process is needed.
+const int resolver = 1024;
+foreach (var (name, offset) in new[] { ("il2cpp_alloc", 4), ("il2cpp_free", 8), ("il2cpp_array_class_get", 12) })
+{
+    Check(MacOSArm64ICallGuard.OverlapsKnownExport(resolver, key => key == name ? resolver + offset : 0),
+        $"skip ICall injection when {name} is at +{offset}");
+}
+Check(!MacOSArm64ICallGuard.OverlapsKnownExport(resolver, _ => 0),
+    "absent exports do not indicate an overlap");
+Check(!MacOSArm64ICallGuard.OverlapsKnownExport(resolver, _ => resolver - 4),
+    "an earlier export does not overlap");
+Check(!MacOSArm64ICallGuard.OverlapsKnownExport(resolver, _ => resolver + 16),
+    "an export on the exclusive end boundary does not overlap");
+Check(MacOSArm64ICallGuard.OverlapsKnownExport(resolver, _ => resolver),
+    "an aliased export overlaps");
+Console.WriteLine("ALL ICALL EXPORT GUARD CHECKS PASSED");
 
 static void Check(bool condition, string label)
 {

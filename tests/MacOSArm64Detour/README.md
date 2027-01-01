@@ -16,6 +16,12 @@ preprocessor symbols to verify that a net6 macOS ARM64 build installs the
 protected wrapper before Harmony initializes. It uses no game files and changes
 no system security settings.
 
+The managed fixture also checks the optional ICall guard against synthetic
+IL2CPP export layouts. The guard skips ICall injection when a known neighbour
+overlaps the 16-byte range. It leaves Unity's own resolver in place, so missing
+internal calls cannot use the loader's fallback in this case. These checks
+cover the three named neighbours only and do not exercise game startup.
+
 The native mutex serializes calls through `MLMacOSJitCopy`; it does not suspend
 arbitrary threads executing the destination or serialize unrelated patching
 libraries. Callers still need a lifecycle point where the target is not running.
