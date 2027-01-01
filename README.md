@@ -6,6 +6,16 @@
 
 ---
 
+## Mechabellum (钢铁指挥官) on macOS ARM64
+
+This fork adapts MelonLoader startup, IL2CPP scene callbacks and replay controls for Apple Silicon. **ReplayTool 1.0.1 ran natively without Rosetta.** In local replays, we took control of one side during deployment and repeatedly opened the in-game Testing Grounds panel.
+
+We tested Mechabellum 2.2.2.0.2422 on macOS 26.5 with a local build of MelonLoader 0.7.4 containing this fork’s fixes. ReplayTool was the only mod loaded. The button fix requires a [local build with `MechabellumBindings`](tests/MacOSArm64Replay/README.md#optional-button-adapter). The installer links below point to upstream releases.
+
+**Mac 实测结果**　本仓库针对 macOS ARM64 适配了加载器启动、场景回调和回放按钮。使用[本地编译的修复版](tests/MacOSArm64Replay/README.md#optional-button-adapter)后，《钢铁指挥官》的 ReplayTool 1.0.1 模组可原生运行，无需 Rosetta。接管本地回放后，可在部署阶段多次打开「试验场工具」面板。
+
+---
+
 <p align="center">
 	<a href="https://github.com/LavaGang/MelonLoader/releases/latest"><img src="https://img.shields.io/github/v/release/LavaGang/MelonLoader?label=latest&style=for-the-badge"></a>
 	<a href="https://github.com/LavaGang/MelonLoader/releases"><img src="https://img.shields.io/github/downloads/LavaGang/MelonLoader/total.svg?style=for-the-badge"></a>
