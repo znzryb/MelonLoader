@@ -13,6 +13,7 @@
     <Reference Include="Microsoft.CodeAnalysis.CSharp">
       <HintPath>$(MSBuildSDKsPath)/../Roslyn/bincore/Microsoft.CodeAnalysis.CSharp.dll</HintPath>
     </Reference>
+    <Compile Include="../../MelonLoader/Fixes/Il2CppInterop/MacOSArm64ICallGuard.cs" Link="MacOSArm64ICallGuard.cs" />
     <Compile Include="../../MelonLoader/Fixes/MonoMod/MacOSArm64NativeDetourPlatform.cs" Link="MacOSArm64NativeDetourPlatform.cs" />
   </ItemGroup>
 </Project>

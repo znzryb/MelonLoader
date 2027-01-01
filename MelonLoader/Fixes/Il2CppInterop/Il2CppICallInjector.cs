@@ -55,6 +55,15 @@ namespace MelonLoader.Fixes.Il2CppInterop
                 if (il2cpp_resolve_icall == IntPtr.Zero)
                     throw new Exception($"Failed to get {nameof(il2cpp_resolve_icall)} Native Export");
 
+#if OSX && ARM64
+                if (MacOSArm64ICallGuard.OverlapsKnownExport(il2cpp_resolve_icall,
+                    name => NativeLibrary.AgnosticGetProcAddress(gameAssemblyLib.Ptr, name)))
+                {
+                    MelonLogger.Warning("Skipping optional ICall injection: il2cpp_resolve_icall overlaps a neighbouring ARM64 export.");
+                    return;
+                }
+#endif
+
                 il2cpp_add_internal_call = gameAssemblyLib.GetExport<dil2cpp_add_internal_call>(nameof(il2cpp_add_internal_call));
                 if (il2cpp_add_internal_call == null)
                     throw new Exception($"Failed to get {nameof(il2cpp_add_internal_call)} Native Export");
